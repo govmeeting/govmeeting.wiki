@@ -234,3 +234,174 @@ We will use Javascript and "AngularJS.":http://angularjs.org/ (also see: "Wikipe
 A data update process will poll the volunteer site for new or updated meeting transcript files. This may be run once per day during a time when the web server is least loaded. The web server will probably be taken offline momentarily while the new data will be imported into the database.
 
 This process will use a simple directory sync to pull new and updated files from the transcribers web site.
+
+# Volunteer System Design
+
+Volunteers use this system to work together to produce the meeting data that the public will then access.  The primary volunteer effort will be to create the transcripts from the meeting videos. This system will consist of the following sub-components:
+
+* Content Management System (CMS)*
+* Video Processing
+* Transcription
+* Tag Transcripts*
+* Workflow*
+* Format existing transcripts*
+* Phone App to Record Meetings*
+* Media Storage*
+
+## Content Management
+
+We will make use of an existing off-the-shelf CMS. A CMS is used for creating and managing content created by multiple users. It should have the following features:
+
+* Allow for user roles like Editor, Reviewer, etc.
+* Excellent workflow support. 
+* Good support for diverse content types including audio & video media
+* Ease of integration with other components, like transcription tools and video processing libraries.
+* Multilingual capability
+
+There are many open source CMS's. In the Dot Net world there is Umbraco, Orchard and DotNetNuke. But those based on PHP seem to be much further developed. Specifically, I am referring to Drupal, Joomla and even WordPress with its latest improvements.
+
+Of all of these, Drupal appears the best choice. Drupal provides one of the best development platforms for creating just about any kind of website. But the most important feature of Drupal is its community. The Drupal community is a force of nature. Joomla World Conference 2013 had 300+ attendees with 10 sessions. Wordcamp (for WordPress) Austin 2014 had 400+ attendees with 38 sessions. Drupalcon Austin 2014 had 3,500 attendees from 60 countries with 469 sessions!
+"Wordcamp Austin 2014":http://2014.austin.wordcamp.org/schedule/ – "Joomla World Conference 2013 2014":http://lanyrd.com/2013/joomla-world-conference/schedule/ – "Drupalcon Austin 2014":https://austin2014.drupal.org/sessions/proposed
+
+Drupal has its issues. Primarily, its richness also means complexity and a steep learning curve. But its problems are being met head-on by a developer community of thousands. The new release, Drupal 8, which just came out addreses many of its problems.
+
+Drupal is most supported on a “LAMP” stack (Linux, Apache, MySql and PHP). But it can be also run in Windows and Mac.
+
+Drupal is much more than a content management system. It has either built-in support or contributed modules for most of what we will be doing.
+
+* It has rich features for memberships, user profiles and roles.
+* “Organic Groups” is a module for organizing work groups with each working on their own content.
+* It has strong multilingual support.
+* There are modules for blogs, wikis and forums.
+* There are even modules available for doing transcription, which we should be able to extend for our use.
+
+## Video Processing
+
+We need to build this component. It will be called from the CMS to split it up recorded video into the pieces that will be assigned to the crowd-sourcing volunteers. This many need to be an external process coded in a different programming language from the that used by the CMS. This will depend on the which software library provides the functionality that we need.
+
+Video processing software will be needed to split the full recording of the meeting into smaller segments. This code will get called from the CMS, but it need not be in the same programming language as the one in which the CMS is coded. It will most likely be run as a separate  process.
+
+Except for doing a search for existing components, I have not looked into detail at each of them. The following open-source code libraries are the one that I located so far:
+
+"*Avisyth*":http://avisynth.nl/index.php/Main_Page
+Avisyth is a powerful tool for video post-production. It provides ways of editing and processing videos. AviSynth works as a frameserver, providing instant editing without the need for temporary files.
+
+"*Avidemux*":http://www.avidemux.org/
+Open-source program designed for multi-purpose video editing and processing.
+
+"*Kaltura*":http://www.kaltura.org/
+The “Open Source Video Operating System” – Kaltura offers open source code but they also do paid video hosting. You can also download and install your own open source video hosting. There is an interface to Drupal and other CMSs. See the video "Drupal and Kaltura – Two Great Tastes That Taste Great Together":http://vimeo.com/29334043
+
+"*librem*":http://www.creytiv.com/rem.html
+Librem is a portable and generic library for real-time audio and video processing.
+
+"*FFMeg*":http://www.ffmpeg.org/
+A complete, cross-platform solution to record, convert and stream audio and video. “FFMpeg is primarily a transcoder. It supports practically all audio/video codecs/containers as well as elementary stream formats in the market. It provides a host of audio filters (eg: resampling, downmix channels) and video filters (eg: crop, pad, etc) to use during transcoding.”
+
+"*Videoprocessing Project*":http://videoprocessing.sourceforge.net/
+Video processing source code for algorithms and tools used in software media pipelines (e.g. image scalers, colour converters, etc.) The currently available source code is written in C++ with their associated libraries and DirectShow™ Filters. This project was originally started by developers at the Council for Scientific and Industrial Research (CSIR) in South Africa”
+
+"*VirtualDub*":http://virtualdub.org/
+“A video capture/processing utility for 32-bit and 64-bit Windows platforms (98/ME/NT4/2000/XP/Vista/7), licensed under the GNU General Public License (GPL). It lacks the editing power of a general-purpose editor such as Adobe Premiere, but is streamlined for fast linear operations over video. It has batch-processing capabilities for processing large numbers of files and can be extended with third-party video filters. VirtualDub is mainly geared toward processing AVI files, although it can read (not write) MPEG-1 and also handle sets of BMP images.”
+
+## Transcription
+ 
+This will provide a user interface for transcription of a video or audio recording.  The interface should be as intuitive and easy to use as possible. It will include basic media functions (play, pause, forward, reverse, etc.) It should be able to display an indicator within the transcribed text that shows the current corresponding position within the media. This will need to be developed as an extension or plug-in component of the CMS, so that it integrates well with the CMS user interface.
+
+The functions that it will provide are:
+
+* Provide a sign-up form for volunteers. Allow  users to choose to work only on transcribing meetings within own government entity or from elsewhere also.
+* Display a list of recordings for which a transcription is required and allow the user to choose what they want to work on.
+* Assign a segment of the recording to the user which still needs to be done.
+* Display a  screen showing the video and a text area for typing the transcription.
+* Provide basic media controls (play, pause, forward, reverse, etc.)
+* Provide other aids to the user to help the transcription process (to be determined).
+
+This component will need to be developed as an extension or plug-in component of the CMS, so that it integrates well with the CMS user interface.
+
+The following are Drupal transcription modules which use crowd-sourcing. They are used for transcribing scanned books, documents and images. The don’t support video or audio but they implement the crowd-sourcing workflow procedures, which would be very similar to what we need.
+
+"*Scripto*":http://scripto/
+Scripto is used by many libraries and some major national organizations for transcribing their historical documents. The Drupal module provides the minimum amount of features needed to run a Scripto application. But the editorial interface is implemented in a MediaWiki interface.
+
+"*Transcribr*":http://www.drupal.org/node/1707036/
+The National Archives launched a Crowdsource Transcription website in January 2012. The site allowed the public to contribute to transcriptions of historical documents and help make them more accessible to the public. The pilot project is not currently available. The code was open-sourced as the Drupal Transcribr distribution.
+
+The transcription of video and audio is very similar to a “close-captioning” function. The following are open source close-captioning programs, from which we may be able to make use of their code.
+
+"*Subtitle Edit*":http://www.nikse.dk/subtitleedit/
+Subtitle Edit (also known as SE) “is a free and open-source subtitle editor to create, edit, adjust or synchronize subtitles for videos. The application has a very easy to use interface containing a list of existing subtitles, a wave form to visualize audio waves and a player which looks like Windows Media Player 11. It uses the VLC media player or DirectShow to play videos.”
+
+"*Aegisub*":http://www.aegisub.org/
+“is a free, cross-platform open source tool for creating and modifying subtitles. Aegisub makes it quick and easy to time subtitles to audio, and features many powerful tools for styling them, including a built-in real-time video preview”
+
+"*Open Subtitle Edit*":http://sourceforge.net/projects/opensubtitleed/
+“Provides an easy solution to various editing jobs such as translation, resyncing, adding and removing subtitles, as well as to creating subtitles for any video file from scratch. Requires .NET Framework 3.5 SP1, WMP.”
+
+## Tag Transcripts
+
+This is a component that is called from the context of the CMS. It lets volunteers insert topic tags into the transcript of the meeting. They will be inserted at the point at which this new topic starts to be discussed. Each topic will also be assigned to one or more categories. For example, a new topic might be "Permit for construction of a big box store on Charles St." This could be assigned to categories "Zoning", "Traffic" and possibly "Environmental".   
+
+This sub-component could be the most critical one for the entire project. The success or failure of the project depends on the usefulness of the tags that are assigned. In order for people to know what was discussed at a meeting, correct and meaningful tags are essential. When people want to be notified about specific topics, those notifications will fail to occur if incorrect tags were assigned. 
+
+"Categories" refer to broad divisions of what a government deals with. For example: local business, environment, animals, traffic, crime, town events, sanitation, zoning, etc. "Topics" refer to specific items of discussion. For example: "Re-zoning of East Main Street", "Hiring of additional Police". Topics may fall under more than one category. 
+
+The program should include a set of per-determined categories that that the user will select from. The user will be able to create new topic names. But they can also choose from those previously assigned. The same topic can of course be discussed at multiple meetings.
+
+The tagging requires judgment on the part of the person assigning the names. If topic names are too vague, they are useless (For example: "a zone change"). If they are too specific, they drown out useful information (For example: "Re-zone 1123 Main St" and "Re-zone 1178 Main St.", etc.)
+
+Choosing good names for the topics requires some knowledge of community issues. Choosing a topic name is similar to how local newspaper reporter would choose a headline for a story. Perhaps there needs to be a voting method by which the project volunteers can choose someone from among them who is best qualified to do this.
+
+There is always the danger that political motivations can influence choices. For example someone might not want people to know that some planned action has environmental consequences and therefore omits this category.
+
+For each new transcript that is worked on. this component will use the WebAPI of the public website to retrieve current existing topics and categories for the particular government entity that the transcript is for.
+
+## Workflow
+
+This is a plug-in for the CMS to handle the workflow associated with creating transcripts. It functions include:
+* Allow a volunteer to choose from recordings that require transcripts.
+* Maintain the status of the work performed on each transcript.
+* Move the completed transcripts into a directory from which they will be pulled.
+
+## Format existing transcripts
+
+This component will convert downloaded transcripts into a standard format. This make it easier to extract the information for populating the database.
+On a scheduled basis, this process will check the download directories for new transcripts. Associated with each download directory will be a sub-component capable of converting these transcripts.
+If some government entity creates transcripts of its meetings, the format that it uses will most likely be unique. For example, maybe it will include a list of attending members. Maybe it will insert section headings, line numbers or time-elapsed indicators.
+If a volunteer programmer want to write a module for their local government, he/she should be allowed to use whatever language in which they are most comfortable. Each module will be specific to some specific government entity.
+
+## Phone App to Record Meetings
+
+If there are no available transcripts or recordings for a specific government body, a volunteer would need to record a meeting in person. The purpose of the phone app is to make it as easy as possible for someone to do this and send the recording to govmeeting.org.
+
+When the app is installed, the person will be asked to enter information about the type of meetings to be recorded.
+For each, they would enter:
+* Government body name (For example: "Town Council")
+* Location
+
+When the person is about to record the meeting, they will:
+* Start the app.
+* Choose the government body to be recorded.
+* Press "START" to start recording.
+* Press STOP to stop recording.
+
+After pressing STOP, the person can press:
+* "RESUME" to resume recording
+* "SEND" to send the recording to govmeeting.org
+* "PLAY FROM START" to play from the start of recording.
+* "PLAY LAST" to play from the last resume point.
+* "ERASE ALL" to delete the entire recording.
+* "ERASE LAST" to erase from the last resume point.
+
+A primary goal is to keep the features as minimal as necessary. We want anyone to be able to do this with ease, regardless of technical skills.
+When the person presses "SEND", both the recording and the information about the government entity is sent to govmeeting.org.
+
+The editing functions are deliberately kept minimal (Erase All and Erase Last). We want to truthfully record all that was said. Possibly the "Erase" functions should not be included either. But they might be needed to remove technical problems with starting the recording.
+
+## Media Storage
+
+Video recordings of government meetings can amount to a lot of data storage. It would be best if we can use a external service for this, so that our web servers can free up this space.
+
+Recordings which are made by volunteers should be submitted with a licensing/copyright status that will allow them to be stored on a site like Wikimedia Commons. Permission would need to be obtained to do this for recordings from other sources. Access to these files is needed primarily during the transcription phrase. But there may be additional features we want to build in the future that require the original recording.
+
+The shorter segments that were created can be deleted after transcription and verification is complete. These short segments can always be re-created from the original full recording.

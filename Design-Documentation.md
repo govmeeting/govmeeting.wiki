@@ -74,8 +74,6 @@ Technically, both could be merged into one. But the design is much cleaner if th
 
 # Public System Design
 
-For an overview of the Public System features, click the "Overview" tab above. To return here, click the "Wiki" tab.
-
 This system will consist of the following components:
 
 * A meeting database that is built from the text files that contain the transcripts and other information on the meetings.
@@ -83,11 +81,11 @@ This system will consist of the following components:
 * A browser client running a single-page style application (SPA), which requests data from the server using the RESTful API.
 * A data update process running on the server which will poll the volunteer site for new or updated meeting transcript files.
 
-## Database Design
+## Database
 
 This database will store the transcripts of the meetings, plus other information related to the meetings, such as name of government entity, time, place and participants. It will also contain the speaker and topic tags that were added by the volunteers.
 
-This database should be separate from the CMS database. Combining the two would immensely complicate things. It would be much more difficult to switch databases and/or CMS's in the future.
+This database will be separate from the CMS database. Combining the two would greatly complicate things. It would be much more difficult to switch databases and/or CMS's in the future.
 
 To capture this information in a simple relational database, we could use the following tables and included fields.
 
@@ -151,7 +149,9 @@ GovEntity | key to government entity |  5 |  7 |  9
 
 There will be a "Citizen" table for members of the public. The Citizen table will contain a foreign-key pointing to the meeting at which this person spoke.
 
-We do not want track what members of the public say across all the meetings that they attend. That is too Orwellian to consider. Therefore the name that the person gives when they speak at a meeting is all that we need to identify that person at that particular meeting. We do not need to correlate that name across meetings. We may even prefer to just store first name and last initial, so that we do not have the ability to track people even if we wanted to.
+There will be no unique identifying key for citizens. We do not want nor need to track members of the public across all the meetings that they attend. That is a bit Orwellian to consider.
+
+We just need to identify each speaker within the context of a single meeting. We could use their first name + last initial.
 
 ### "Citizen" table
 
@@ -215,19 +215,15 @@ The web service will provide a RESTful API. It will allow the following calls to
 * Get all topics for a rep at a meeting.
 * Get all data for a rep on a topic
 
-The web service will be built using Asp.Net WebApi. WebApi is an open-source project started by Microsoft for building RESTful services. The service can run either in IIS or in a self-hosted stand-alone process.
-
-On the page for "Asp.Net WebApi,":http://www.asp.net/web-api there is also a link for downloading the latest Visual Studio Express, a free version of Visual Studio that can be used for building the service.
-
-We will use Entity Framework for object to relational database mapping.
+There are tools for automatically generating a WebApi from database tables that can help in the development.
 
 ## Browser Client
 
-The browser client will be designed as a "single-page application (SPA).":http://en.wikipedia.org/wiki/Single-page_application A “single-page” app isn’t necessarily always literally “one page”. We may want to employ a few completely unique main page templates – for example one for browsing the data, one for signing up for alerts, etc.
+The browser client will be designed as a [single-page application (SPA).](http://en.wikipedia.org/wiki/Single-page_application) A “single-page” app isn’t necessarily always literally “one page”. We may want to employ a few completely unique main page templates – for example one for browsing the data, one for signing up for alerts, etc.
 
 But each page template is retrieved just once on a single page load and then various sections of the page are re-configured by retrieving the appropriate resource or data from the server, without re-loading the page.
 
-We will use Javascript and "AngularJS.":http://angularjs.org/ (also see: "Wikipedia article.":http://en.wikipedia.org/wiki/AngularJS ) AngularJS is an open-source web application framework, maintained by Google and the community, that assists with creating single-page applications. It has many features that make it easier to create SPAs and simplify the markup.
+We will use Javascript and [AngularJS.](http://angularjs.org/) AngularJS is an open-source web application framework, maintained by Google and the community, that assists with creating single-page applications. It has many features that make it easier to create SPAs and simplify the markup.
 
 ## Data Update
 
@@ -261,11 +257,11 @@ We will make use of an existing off-the-shelf CMS. A CMS is used for creating an
 There are many open source CMS's. In the Dot Net world there is Umbraco, Orchard and DotNetNuke. But those based on PHP seem to be much further developed. Specifically, I am referring to Drupal, Joomla and even WordPress with its latest improvements.
 
 Of all of these, Drupal appears the best choice. Drupal provides one of the best development platforms for creating just about any kind of website. But the most important feature of Drupal is its community. The Drupal community is a force of nature. Joomla World Conference 2013 had 300+ attendees with 10 sessions. Wordcamp (for WordPress) Austin 2014 had 400+ attendees with 38 sessions. Drupalcon Austin 2014 had 3,500 attendees from 60 countries with 469 sessions!
-"Wordcamp Austin 2014":http://2014.austin.wordcamp.org/schedule/ – "Joomla World Conference 2013 2014":http://lanyrd.com/2013/joomla-world-conference/schedule/ – "Drupalcon Austin 2014":https://austin2014.drupal.org/sessions/proposed
+[Wordcamp Austin 2014](http://2014.austin.wordcamp.org/schedule/) – [Joomla World Conference 2013 2014](http://lanyrd.com/2013/joomla-world-conference/schedule/) – [Drupalcon Austin 2014](https://austin2014.drupal.org/sessions/proposed)
 
 Drupal has its issues. Primarily, its richness also means complexity and a steep learning curve. But its problems are being met head-on by a developer community of thousands. The new release, Drupal 8, which just came out addreses many of its problems.
 
-Drupal is most supported on a “LAMP” stack (Linux, Apache, MySql and PHP). But it can be also run in Windows and Mac.
+Drupal is most supported on a “LAMP” stack (Linux, Apache, MySql and PHP). But it can be also run in Windows and Mac. And running it in a Docker container greatly simplfies installation issues.
 
 Drupal is much more than a content management system. It has either built-in support or contributed modules for most of what we will be doing.
 
@@ -279,29 +275,27 @@ Drupal is much more than a content management system. It has either built-in sup
 
 We need to build this component. It will be called from the CMS to split it up recorded video into the pieces that will be assigned to the crowd-sourcing volunteers. This many need to be an external process coded in a different programming language from the that used by the CMS. This will depend on the which software library provides the functionality that we need.
 
-Video processing software will be needed to split the full recording of the meeting into smaller segments. This code will get called from the CMS, but it need not be in the same programming language as the one in which the CMS is coded. It will most likely be run as a separate  process.
+Below is a samplings of open-source libraries for audio/video processing. I have not looked into detail at each of them.
 
-Except for doing a search for existing components, I have not looked into detail at each of them. The following open-source code libraries are the one that I located so far:
-
-"*Avisyth*":http://avisynth.nl/index.php/Main_Page
+[Avisyth](http://avisynth.nl/index.php/Main_Page)
 Avisyth is a powerful tool for video post-production. It provides ways of editing and processing videos. AviSynth works as a frameserver, providing instant editing without the need for temporary files.
 
-"*Avidemux*":http://www.avidemux.org/
+[Avidemux](http://www.avidemux.org/)
 Open-source program designed for multi-purpose video editing and processing.
 
-"*Kaltura*":http://www.kaltura.org/
-The “Open Source Video Operating System” – Kaltura offers open source code but they also do paid video hosting. You can also download and install your own open source video hosting. There is an interface to Drupal and other CMSs. See the video "Drupal and Kaltura – Two Great Tastes That Taste Great Together":http://vimeo.com/29334043
+[Kaltura](http://www.kaltura.org/)
+The “Open Source Video Operating System” – Kaltura offers open source code but they also do paid video hosting. You can also download and install your own open source video hosting. There is an interface to Drupal and other CMSs. See the video [Drupal and Kaltura – Two Great Tastes That Taste Great Together](http://vimeo.com/29334043)
 
-"*librem*":http://www.creytiv.com/rem.html
+[librem](http://www.creytiv.com/rem.html)
 Librem is a portable and generic library for real-time audio and video processing.
 
-"*FFMeg*":http://www.ffmpeg.org/
+[FFMeg](http://www.ffmpeg.org/)
 A complete, cross-platform solution to record, convert and stream audio and video. “FFMpeg is primarily a transcoder. It supports practically all audio/video codecs/containers as well as elementary stream formats in the market. It provides a host of audio filters (eg: resampling, downmix channels) and video filters (eg: crop, pad, etc) to use during transcoding.”
 
-"*Videoprocessing Project*":http://videoprocessing.sourceforge.net/
+[Videoprocessing Project](http://videoprocessing.sourceforge.net/)
 Video processing source code for algorithms and tools used in software media pipelines (e.g. image scalers, colour converters, etc.) The currently available source code is written in C++ with their associated libraries and DirectShow™ Filters. This project was originally started by developers at the Council for Scientific and Industrial Research (CSIR) in South Africa”
 
-"*VirtualDub*":http://virtualdub.org/
+[VirtualDub](http://virtualdub.org/)
 “A video capture/processing utility for 32-bit and 64-bit Windows platforms (98/ME/NT4/2000/XP/Vista/7), licensed under the GNU General Public License (GPL). It lacks the editing power of a general-purpose editor such as Adobe Premiere, but is streamlined for fast linear operations over video. It has batch-processing capabilities for processing large numbers of files and can be extended with third-party video filters. VirtualDub is mainly geared toward processing AVI files, although it can read (not write) MPEG-1 and also handle sets of BMP images.”
 
 ## Transcription
@@ -321,21 +315,21 @@ This component will need to be developed as an extension or plug-in component of
 
 The following are Drupal transcription modules which use crowd-sourcing. They are used for transcribing scanned books, documents and images. The don’t support video or audio but they implement the crowd-sourcing workflow procedures, which would be very similar to what we need.
 
-"*Scripto*":http://scripto/
+[Scripto](http://scripto/)
 Scripto is used by many libraries and some major national organizations for transcribing their historical documents. The Drupal module provides the minimum amount of features needed to run a Scripto application. But the editorial interface is implemented in a MediaWiki interface.
 
-"*Transcribr*":http://www.drupal.org/node/1707036/
+[Transcribr](http://www.drupal.org/node/1707036/)
 The National Archives launched a Crowdsource Transcription website in January 2012. The site allowed the public to contribute to transcriptions of historical documents and help make them more accessible to the public. The pilot project is not currently available. The code was open-sourced as the Drupal Transcribr distribution.
 
 The transcription of video and audio is very similar to a “close-captioning” function. The following are open source close-captioning programs, from which we may be able to make use of their code.
 
-"*Subtitle Edit*":http://www.nikse.dk/subtitleedit/
+[Subtitle Edit](http://www.nikse.dk/subtitleedit/)
 Subtitle Edit (also known as SE) “is a free and open-source subtitle editor to create, edit, adjust or synchronize subtitles for videos. The application has a very easy to use interface containing a list of existing subtitles, a wave form to visualize audio waves and a player which looks like Windows Media Player 11. It uses the VLC media player or DirectShow to play videos.”
 
-"*Aegisub*":http://www.aegisub.org/
+[Aegisub](http://www.aegisub.org/)
 “is a free, cross-platform open source tool for creating and modifying subtitles. Aegisub makes it quick and easy to time subtitles to audio, and features many powerful tools for styling them, including a built-in real-time video preview”
 
-"*Open Subtitle Edit*":http://sourceforge.net/projects/opensubtitleed/
+[Open Subtitle Edit](http://sourceforge.net/projects/opensubtitleed/)
 “Provides an easy solution to various editing jobs such as translation, resyncing, adding and removing subtitles, as well as to creating subtitles for any video file from scratch. Requires .NET Framework 3.5 SP1, WMP.”
 
 ## Tag Transcripts

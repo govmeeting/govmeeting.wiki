@@ -298,6 +298,20 @@ Video processing source code for algorithms and tools used in software media pip
 [VirtualDub](http://virtualdub.org/)
 “A video capture/processing utility for 32-bit and 64-bit Windows platforms (98/ME/NT4/2000/XP/Vista/7), licensed under the GNU General Public License (GPL). It lacks the editing power of a general-purpose editor such as Adobe Premiere, but is streamlined for fast linear operations over video. It has batch-processing capabilities for processing large numbers of files and can be extended with third-party video filters. VirtualDub is mainly geared toward processing AVI files, although it can read (not write) MPEG-1 and also handle sets of BMP images.”
 
+## Voice Recognition
+
+If we can do some automatic transcription of the meeting, this could shorten the work of creating the final transcript. Human eyes would still need to look at the automatic transcription and verify and correct errors. But this could entail quite a bit less time than transcribing from scratch. 
+ What voice recognition software is available for us to use? This could be mean software modules that we can make use of. Or it could mean a full application that we could interface to.
+
+We have the advantage that we do not need to do real-time recognition. We can use more sophisticated algorithms that take longer to run. We can pre-process the audio files to improve the recognition rate. We can use multiple algorithms and merge the results.
+
+Some of the options that we can look into are:
+
+[Google Cloud Speech API](https://cloud.google.com/speech/)
+The API recognizes over 80 languages and variants. It supports both real-time processing and transcription of audio files.
+
+See also: [10 best transcription software to convert voice, audio, video to text](http://www.technonutty.com/2016/02/best-free-transcription-software.html)
+
 ## Transcription
  
 This will provide a user interface for transcription of a video or audio recording.  The interface should be as intuitive and easy to use as possible. It will include basic media functions (play, pause, forward, reverse, etc.) It should be able to display an indicator within the transcribed text that shows the current corresponding position within the media. This will need to be developed as an extension or plug-in component of the CMS, so that it integrates well with the CMS user interface.

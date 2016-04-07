@@ -348,21 +348,32 @@ Subtitle Edit (also known as SE) “is a free and open-source subtitle editor to
 
 ## Tag Transcripts
 
-This is a component that is called from the context of the CMS. It lets volunteers insert topic tags into the transcript of the meeting. They will be inserted at the point at which this new topic starts to be discussed. Each topic will also be assigned to one or more categories. For example, a new topic might be "Permit for construction of a big box store on Charles St." This could be assigned to categories "Zoning", "Traffic" and possibly "Environmental".   
+This means labelling each part of the meeting with the topic that was discussed. For example “Purchasing a new fire engine”, “Hiring of a town manager”, or “Main Street pavement repair”. This is something that can’t be done automatically by a computer. Someone needs to enter this information.
 
-This sub-component could be the most critical one for the entire project. The success or failure of the project depends on the usefulness of the tags that are assigned. In order for people to know what was discussed at a meeting, correct and meaningful tags are essential. When people want to be notified about specific topics, those notifications will fail to occur if incorrect tags were assigned. 
+Software needs to be built to make this task as easy as possible. It could work as follows: The transcript is displayed in a scrollable window. The user clicks on any part of the transcript. A selection box opens showing all topics that currently exist for this government body. The user can select from the list. A tag is then added to the transcript that the place indicated is the start of discussion on this topic.
 
-"Categories" refer to broad divisions of what a government deals with. For example: local business, environment, animals, traffic, crime, town events, sanitation, zoning, etc. "Topics" refer to specific items of discussion. For example: "Re-zoning of East Main Street", "Hiring of additional Police". Topics may fall under more than one category. 
+If the desired topic does not exist in the list, the user can enter a new topic.
+There can be some options for filtering the list to existing topics from “within current meeting”, within past 6 months”, etc.
 
-The program should include a set of per-determined categories that that the user will select from. The user will be able to create new topic names. But they can also choose from those previously assigned. The same topic can of course be discussed at multiple meetings.
+When the software is first released, we can probably get away with a couple of volunteers alternating this job for a few months. But eventually we will want to build a proper crowd-sourcing application. Anyone in the community would then be able to register as a volunteer. The transcript would be split into small segments. A few volunteers would work together and just need to donate few minutes each.
+ 
+Before the transcript is read into the database, the topic names would be reviewed by a coordinator. The coordinator would check that they make sense and that there are no duplicates.
 
-The tagging requires judgment on the part of the person assigning the names. If topic names are too vague, they are useless (For example: "a zone change"). If they are too specific, they drown out useful information (For example: "Re-zone 1123 Main St" and "Re-zone 1178 Main St.", etc.)
+When a project is new, volunteers are more willing to get involved. The problem is when the project gets old and not as exciting. However, by then, hopefully there will be many people using the software.
+ 
+Suppose that in 6 months, the original volunteers have moved on to other projects. Hopefully by then a few hundred people are using the software and relying on it. There may come a month when some days go by after a meeting and we have no completed transcript to post. 
 
-Choosing good names for the topics requires some knowledge of community issues. Choosing a topic name is similar to how local newspaper reporter would choose a headline for a story. Perhaps there needs to be a voting method by which the project volunteers can choose someone from among them who is best qualified to do this.
+We could then show a banner when someone tries to access the software. It would say that we ran short of volunteers this month and ask if they would consider volunteering. We could also send a text message or email with that information to everyone who is signed up for alerts. 
 
-There is always the danger that political motivations can influence choices. For example someone might not want people to know that some planned action has environmental consequences and therefore omits this category.
+This component is a very critical one for entire project. The entire project depends on the meaningfulness of the topic names that are assigned. Most of the functionality depends on the topic:
+    * Seeing what topic were discussed at a meeting.
+    * Seeing what an official said on a topic
+    * Being alerted when a topic is discussed.
 
-For each new transcript that is worked on. this component will use the WebAPI of the public website to retrieve current existing topics and categories for the particular government entity that the transcript is for.
+If the job of assigning topic names is successful, we may want to also let volunteers assign each topic to a "Category". 
+"Categories" refer to broad divisions of what a government deals with. For example: local business, environment, animals, traffic, crime, town events, sanitation, zoning, etc. "Topics" refer to specific items of discussion. For example: "Re-zoning of East Main Street", "Hiring of additional Police". Topics may fall under more than one category.
+
+Searches and alerts could then also be done on a category name, in addition to a topic name.
 
 ## Workflow
 

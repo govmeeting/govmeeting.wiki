@@ -366,9 +366,9 @@ Suppose that in 6 months, the original volunteers have moved on to other project
 We could then show a banner when someone tries to access the software. It would say that we ran short of volunteers this month and ask if they would consider volunteering. We could also send a text message or email with that information to everyone who is signed up for alerts. 
 
 This component is a very critical one for entire project. The entire project depends on the meaningfulness of the topic names that are assigned. Most of the functionality depends on the topic:
-    * Seeing what topic were discussed at a meeting.
-    * Seeing what an official said on a topic
-    * Being alerted when a topic is discussed.
+* Seeing what topic were discussed at a meeting.
+* Seeing what an official said on a topic
+* Being alerted when a topic is discussed.
 
 If the job of assigning topic names is successful, we may want to also let volunteers assign each topic to a "Category". 
 "Categories" refer to broad divisions of what a government deals with. For example: local business, environment, animals, traffic, crime, town events, sanitation, zoning, etc. "Topics" refer to specific items of discussion. For example: "Re-zoning of East Main Street", "Hiring of additional Police". Topics may fall under more than one category.

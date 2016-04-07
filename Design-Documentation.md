@@ -200,16 +200,16 @@ The size of the final meeting database is very small. Let's assume a transcript 
 
 The web service will provide a RESTful API. It will allow the following calls to be made by the clients.  This API list will change and grow as requirements become clearer.
 
-[ By "entity" below, is meant a specific government entity - for example: Planning Board, Monroe Township, Gloucester County, New Jersey, U.S.A.]
+[ A specific government body would be, for example: Planning Board, Monroe Township, Gloucester County, New Jersey, U.S.A.]
 [ By "rep", is meant a representative of the entity who serves on the board or assembly - for example: Senator John Jones]
 
-* Get all data for an entity.
-* Get list of meetings for an entity.
+* Get all data for an government body .
+* Get list of meetings for an government body .
 * Get all data for a meeting.
-* Get all reps for an entity.
+* Get all reps for an government body .
 * Get all data for a rep.
 * Get all data for a rep at a meeting.
-* Get all topics for an entity.
+* Get all topics for an government body .
 * Get all data for a topic.
 * Get all topics at a meeting.
 * Get all topics for a rep at a meeting.

@@ -14,9 +14,9 @@ Fork the repo and clone it locally.
 #### BrowserApp - Typescript/Angular
 
  Install the latest nodejs and start a command shell
-> cd src/Client/BrowserApp
-> npm install
-> npm start
+ > cd src/Client/BrowserApp
+ > npm install
+ > npm start
 
 #### WebApp - C#/Asp.Net
 

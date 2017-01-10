@@ -7,6 +7,25 @@ The Typescript/Angular2 projects are set up to be independent on any of the C# p
 Most of the C#/Asp.Net code was developed in Visual Studio 2015. But it is possible to develop this code on other platforms, like Mac OS and Linux. We are using .NET Core, which is both open-source and cross platform.
 [DotNet Core](https://github.com/dotnet/core)  [Asp.Net Core](https://github.com/aspnet/home)
 
- 
+# Quickstart
 
-The Back-end is written in C# using ASP.NET Core and Entity Framework.
+Fork the repo and clone it locally.
+
+#### BrowserApp - Typescript/Angular
+
+ Install the latest nodejs and start a command shell
+> cd src/Client/BrowserApp
+> npm install
+> npm start
+
+#### WebApp - C#/Asp.Net
+
+First build the BrowserApp as above.
+Open the govmeeting.sln file in Visual Studio.
+Set Server/WebApp as the startup project.
+
+There may currently be a problem with loading the solution file directly after cloning the project. The last time I tried it, I needed to first restore some dependencies which VS didn't do on it's own.
+
+The client app needs to be built first. The Task Runner in Visual Studio is not currently set up to do this. That is why we first build the BrowserApp from the command line, as described above.
+
+Note also that currently when the BrowserApp is being served by the WebApp, we see two navigation bars at the top of the screen. This needs to be fixed.

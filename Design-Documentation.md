@@ -2,15 +2,21 @@
 
 ## Overview
 
-In rare cases, there may already be transcripts produced of local public meetings. Or maybe a local cable TV channel records the meetings and has these available online. But most often, neither of will be the case. 
+### Transcripts
+
+In rare cases, there may already be transcripts produced of local public meetings. Or maybe a local cable TV channel records the meetings and has these available online. But most often, neither of will be the case.  
 
 Why not use meeting minutes if available?  Minutes are missing a lot of detail. They are a summary of what occurred. The minutes may just say "Mr. Smith voiced an objection to the resolution." But what he actually said is not included.
 
-We will describe the system workflow for the worst case, where neither a transcript or recording is available. If one or the other is available, then some of the workflow can be skipped.
+### Manual tasks
 
-Most of the workflow is automatic data processing. But there are some manual steps involved. We will design and implement software to make these manual steps as easy and fast as possible. It is envisioned that a small number of community volunteers will share in this effort.
+Most of the workflow is automatic data processing. But there are some manual steps involved. We will design and implement software to make these as easy and fast as possible. It is envisioned that a small number of community volunteers will share in this effort.
 
-The software can use crowd-sourcing techniques, so that a number of volunteers can each contribute just a few minutes of their time.
+There are always some people in each community who try their best to follow their local government. Right now this  means each person spending a few hours each month, either attending  meetings or watching them on a local TV channel.
+
+It would require a lot less time if they shared their efforts. A different volunteer each month could do the tasks described below. It may actually be less time than sitting through a single meeting. And they would be helping keep everyone in their community informed about issues that are important to them.
+
+The software can also use crowd-sourcing techniques, so that a larger number of volunteers can each contribute just a few minutes of their time.
 
 ## Workflow
 

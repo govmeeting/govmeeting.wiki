@@ -28,7 +28,7 @@ A volunteer will log into the app to start a recording. The volunteer will need 
 
 The app will provide just the basic recording functions: RECORD, PAUSE, RESUME. Editing functions should probably not be included, since we want a true and complete recording of the meeting.
 
-When the person chooses to upload, both the recording and the information about the government body is sent to govmeeting.org.
+When the person chooses to upload, both the recording and the information about the government body will be sent.
 
 ### Transcribe recording
 

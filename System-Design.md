@@ -11,14 +11,22 @@ Most of the C#/Asp.Net code was developed in Visual Studio 2015. But it is possi
 
 Fork the repo and clone it locally.
 
-#### BrowserApp - Typescript/Angular
+We can run the BrowserApp (Typescript/Angular) standalone. It then uses static test files instead retrieving the data via the Web API from the Asp.Net server app. This has the advantages of:
 
- Install the latest nodejs and start a command shell
-    > cd src/Client/BrowserApp
-    > npm install
-    > npm start
+* Speeding up debugging
+* Allows using other IDE or text editors for development.
 
-#### WebApp - C#/Asp.Net
+### BrowserApp - Typescript/Angular
+
+Install the latest nodejs and start a command shell.
+
+    cd src/Client/BrowserApp
+    npm install
+    npm start
+
+We can open the src/Client/BrowserApp folder in Visual Studio Code or another IDE.
+
+### WebApp - C#/Asp.Net
 
 First build the BrowserApp as above.
 Open the govmeeting.sln file in Visual Studio.

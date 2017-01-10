@@ -1,4 +1,4 @@
-- [Functional Design](functional-design)
+ - [Functional Design](functional-design)
   - [Overview](functional-design#overview)
     - [Transcripts](functional-design#transcripts)
     - [Manual tasks](functional-design#manual-tasks)

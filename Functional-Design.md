@@ -1,14 +1,12 @@
-# Functional Design
+# Overview
 
-## Overview
-
-### Transcripts
+## Transcripts
 
 In rare cases, there may already be transcripts produced of local public meetings. Or maybe a local cable TV channel records the meetings and has these available online. But most often, neither of will be the case.  
 
 Why not use meeting minutes if available?  Minutes are missing a lot of detail. They are a summary of what occurred. The minutes may just say "Mr. Smith voiced an objection to the resolution." But what he actually said is not included.
 
-### Manual tasks
+## Manual tasks
 
 Most of the workflow is automatic data processing. But there are some manual steps involved. We will design and implement software to make these as easy and fast as possible. It is envisioned that a small number of community volunteers will share in this effort.
 
@@ -18,9 +16,9 @@ It would require a lot less time if they shared their efforts. A different volun
 
 The software can also use crowd-sourcing techniques, so that a larger number of volunteers can each contribute just a few minutes of their time.
 
-## Workflow
+# Workflow
 
-### Record meeting
+## Record meeting
 
 We will provide a phone app that a volunteer can use to record a public meeting and upload the recording to the website. This step can be skipped if there is either a recording or transcript already being produced.
 
@@ -30,15 +28,15 @@ The app will provide just the basic recording functions: RECORD, PAUSE, RESUME. 
 
 When the person chooses to upload, both the recording and the information about the government body will be sent.
 
-### Transcribe recording
+## Transcribe recording
 
 We will make use of existing closed-captioning software to generate a "first-draft" transcription. For example, we can upload the video to YouTube and then extract the closed-captioning that Google generates.
 
-### Make corrections
+## Make corrections
 
 We will create an application that enables a volunteer to correct the first-draft transcription. This will display the video and the transcription side-by-side and allow the user to edit the mistakes. Speech-to-text technology is rapidly improving. This manual task will continually become less and less as the technology improves.
 
-### Add extra information
+## Add extra information
 
 There are certain pieces of necessary information that may need to be added:
 * The name of the person speaking
@@ -50,11 +48,11 @@ If we are using a transcript that was provided by the government, much of this i
 We will write software that attempts to add some of this information automatically, for example, the meeting section indicators.
 We will provide an application that enables volunteers to add missing information and/or correct that which was added automatically.
 
-### Process transcript
+## Process transcript
 
 Software will automatically process the completed transcripts and populate a database with the extracted information.
 
-### Use information
+## Use information
 
 There will be a general public system where people access this information. For example:
 * They can see what each government official  said on a specific topic.

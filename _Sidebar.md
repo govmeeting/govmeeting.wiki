@@ -18,7 +18,7 @@
     - ["Topic" table](database-design#topic-table)
     - ["Speaker Tags" table](database-design#speaker-tags-table)
     - ["Topic Tags" table](database-design#topic-tags-table)
-  -[System Design](system-design)
+  - [System Design](system-design)
     - [Overview](system-design#overview)
     - [Quickstart](system-design#quickstart)
     - [BrowserApp](system-design#browserapp)

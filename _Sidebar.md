@@ -1,4 +1,7 @@
  [Functional Design](#functional-design)
+  - [Overview](#overview)
+    - [Transcripts](#transcripts)
+    - [Manual tasks](#manual-tasks)
   - [Workflow](#workflow)
     - [Record meeting](#record-meeting)
     - [Transcribe recording](#transcribe-recording)

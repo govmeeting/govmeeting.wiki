@@ -28,12 +28,11 @@ We can open the src/Client/BrowserApp folder in Visual Studio Code or another ID
 
 ### WebApp - C#/Asp.Net
 
-First build the BrowserApp as above.
 Open the govmeeting.sln file in Visual Studio.
 Set Server/WebApp as the startup project.
 
-There may currently be a problem with loading the solution file directly after cloning the project. The last time I tried it, I needed to first restore some dependencies which VS didn't do on it's own.
+In Visual Studio Task Runner Explorer, we set a binding for building the BrowserApp project. We bound "build.dev.watch" to "Open Project". Any change to a source file will now trigger a build of this project.
 
-The client app needs to be built first. The Task Runner in Visual Studio is not currently set up to do this. That is why we first build the BrowserApp from the command line, as described above.
+There may currently be a problem with loading the solution file directly after cloning the project. The last time I tried it, I needed to first restore some dependencies which VS didn't do on it's own.
 
 Note also that currently when the BrowserApp is being served by the WebApp, we see two navigation bars at the top of the screen. This needs to be fixed.

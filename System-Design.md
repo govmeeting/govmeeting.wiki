@@ -20,7 +20,8 @@ We can run the BrowserApp (Typescript/Angular) standalone. It then uses static t
 
 The following will install the node package dependencies, build the project, run a web server and bring up the app in a browser. It will watch for changes files within the "src" folder and rebuild on changes.
 
-Install the latest NodeJs and within a command shell, run: 
+Install the latest NodeJs and within a command shell, run:
+ 
     cd src/Client/BrowserApp
     npm install
     npm start
@@ -35,3 +36,26 @@ Set Server/WebApp as the startup project and start Debug.
 In Visual Studio Task Runner Explorer, we set a binding for building the BrowserApp project. We bound "build.dev.watch" to "Open Project". Any change to a source file will now trigger a build of this project. This required that we install "yarn" which is a npm replacement. See: [Install Yarn](https://yarnpkg.com/en/docs/install)
 
 There may currently be a problem with loading the solution file directly after cloning the project. The last time I tried it, I needed to first restore some dependencies which VS didn't do on it's own.
+
+# Folder Structure
+
+```
+.
+├── Data                       <- transcript text files for testing  
+├── ExternalLibraries          <- external libraries (except Nuget)  
+├── images                     <- image files  
+├── packages                   <- Nuget packages  
+├── src                        <- source code of the application  
+│   └── Backend                    <- Backend projects to process transcripts  
+│   |   └──  PreProcessTranscripts  
+│   |       ├── ProcessAllTranscripts  <- Process all transcripts   
+│   |       ├── ProcessTranscript      <- Process a transcript PDF file
+│   |       ├── testdata               <- test input
+│   ├── Client                     <- Frontend
+│       ├── BrowserApp             <- Typescript/Angular app
+│       │       ├── Note that folders other that 'src' are for angular-seed.  
+│       |       |    See Readme.md in this folder for their description.  
+│       │       ├── src                <- source for our application
+│       │           └── client  
+  
+```

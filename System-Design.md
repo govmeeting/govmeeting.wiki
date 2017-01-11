@@ -41,32 +41,41 @@ There may currently be a problem with loading the solution file directly after c
 
 ```
 .
-├── Data                       <- transcript text files for testing  
-├── ExternalLibraries          <- external libraries (except Nuget)  
-├── images                     <- image files  
-├── packages                   <- Nuget packages  
-└── src                        <- source code of the application  
-    └── Backend                    <- Backend projects to process transcripts  
-    |   └── PreProcessTranscripts  
-    |         ├── ProcessAllTranscripts  <- Process all transcripts   
+├── Data                       <- files for testing
+├── ExternalLibraries          <- external libraries (except Nuget) 
+├── images                     <- image files
+├── packages                   <- Nuget packages
+└── src                        <- source code of the application
+    └── Backend                    <- Backend processing of transcripts
+    |   └── PreProcessTranscripts
+    |         ├── ProcessAllTranscripts  <- Process all transcripts
     |         ├── ProcessTranscript      <- Process a transcript PDF file
     |         └── testdata               <- test input
     ├── Client                     <- Frontend
     |    ├── BrowserApp             <- Typescript/Angular app
-    |    │        Note that folders other that 'src' are for angular-seed.  
-    |    |        See Readme.md in this folder for their description.  
+    |    │        Note that folders other that 'src' are for angular-seed.
+    |    |        See Readme.md in this folder for their description.
     |    │    ├── src                <- source for our application
     |    |    |  └── client
     |    |    |    ├── app
-    |    |    |    |   ├── about
-    |    |    |    |   ├── addtags
-    |    |    |    |   ├── home
-    |    |    |    |   ├── homepage
-    |    |    |    |   ├── meeting
-    |    |    |    |   ├── shared
-    |    |    |    ├── assets
-    |    |    |    └── css
-    |    |    └── e2e                <- end-to-end tests   
-
+    |    |    |    |   ├── about     <- About page
+    |    |    |    |   ├── addtags   <- Feature for a volunteer to add tags to transcript
+    |    |    |    |   ├── home      <- (This is the sample home page from angular-seed.)
+    |    |    |    |   ├── homepage  <- Our homepage
+    |    |    |    |   ├── meeting   <- Feature for a user to view a transcript
+    |    |    |    |   ├── shared    <- shared services, directives and components
+    |    |    |    ├── assets        <- data files, images
+    |    |    |    └── css           <- css files
+    |    |    └── e2e                <- end-to-end tests
+    |    ├── BrowserAppTest          <- Jasmine tests (to be replaced with angular-seed test framework.)
+    ├── Database             <- Database access
+    |    ├── DbAccess                <- Class library project for database access
+    |    ├── DbAccessTests           <- NUnint tests of DbAccess
+    |    ├── Documentation           <- Sandcastle project to generate docs
+    |    ├── LoadTranscriptIntoDb    <- load a transcript text file into database (Calls ReadTranscript)
+    |    ├── LoadTranscriptIntoDb_Tests   <- NUnit tests of LoadTranscriptIntoDb
+    |    ├── Model                   <- Code-first C# model classes for E.F.
+    |    ├── ReadTranscript          <- Parse a transcript text file
+    |    ├── ReadTranscript_Tests    <- NUnit tests of ReadTranscript
 
 ```

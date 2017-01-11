@@ -18,8 +18,9 @@ We can run the BrowserApp (Typescript/Angular) standalone. It then uses static t
 
 ### BrowserApp - Typescript/Angular
 
-Install the latest nodejs and start a command shell.
+The following will install the node package dependencies, build the project, run a web server and bring up the app in a browser. It will watch for changes files within the "src" folder and rebuild on changes.
 
+Install the latest NodeJs and within a command shell, run: 
     cd src/Client/BrowserApp
     npm install
     npm start
@@ -29,10 +30,8 @@ We can open the src/Client/BrowserApp folder in Visual Studio Code or another ID
 ### WebApp - C#/Asp.Net
 
 Open the govmeeting.sln file in Visual Studio.
-Set Server/WebApp as the startup project.
+Set Server/WebApp as the startup project and start Debug.
 
-In Visual Studio Task Runner Explorer, we set a binding for building the BrowserApp project. We bound "build.dev.watch" to "Open Project". Any change to a source file will now trigger a build of this project.
+In Visual Studio Task Runner Explorer, we set a binding for building the BrowserApp project. We bound "build.dev.watch" to "Open Project". Any change to a source file will now trigger a build of this project. This required that we install "yarn" which is a npm replacement. See: [Install Yarn](https://yarnpkg.com/en/docs/install)
 
 There may currently be a problem with loading the solution file directly after cloning the project. The last time I tried it, I needed to first restore some dependencies which VS didn't do on it's own.
-
-Note also that currently when the BrowserApp is being served by the WebApp, we see two navigation bars at the top of the screen. This needs to be fixed.

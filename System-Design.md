@@ -45,17 +45,28 @@ There may currently be a problem with loading the solution file directly after c
 ├── ExternalLibraries          <- external libraries (except Nuget)  
 ├── images                     <- image files  
 ├── packages                   <- Nuget packages  
-├── src                        <- source code of the application  
-│   └── Backend                    <- Backend projects to process transcripts  
-│   |   └──  PreProcessTranscripts  
-│   |       ├── ProcessAllTranscripts  <- Process all transcripts   
-│   |       ├── ProcessTranscript      <- Process a transcript PDF file
-│   |       ├── testdata               <- test input
-│   ├── Client                     <- Frontend
-│       ├── BrowserApp             <- Typescript/Angular app
-│       │       ├── Note that folders other that 'src' are for angular-seed.  
-│       |       |    See Readme.md in this folder for their description.  
-│       │       ├── src                <- source for our application
-│       │           └── client  
-  
+└── src                        <- source code of the application  
+    └── Backend                    <- Backend projects to process transcripts  
+    |   └── PreProcessTranscripts  
+    |         ├── ProcessAllTranscripts  <- Process all transcripts   
+    |         ├── ProcessTranscript      <- Process a transcript PDF file
+    |         └── testdata               <- test input
+    ├── Client                     <- Frontend
+    |    ├── BrowserApp             <- Typescript/Angular app
+    |    │        Note that folders other that 'src' are for angular-seed.  
+    |    |        See Readme.md in this folder for their description.  
+    |    │    ├── src                <- source for our application
+    |    |    |  └── client
+    |    |    |    ├── app
+    |    |    |    |   ├── about
+    |    |    |    |   ├── addtags
+    |    |    |    |   ├── home
+    |    |    |    |   ├── homepage
+    |    |    |    |   ├── meeting
+    |    |    |    |   ├── shared
+    |    |    |    ├── assets
+    |    |    |    └── css
+    |    |    └── e2e                <- end-to-end tests   
+
+
 ```

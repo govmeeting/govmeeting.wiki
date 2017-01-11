@@ -77,5 +77,20 @@ There may currently be a problem with loading the solution file directly after c
     |    ├── Model                   <- Code-first C# model classes for E.F.
     |    ├── ReadTranscript          <- Parse a transcript text file
     |    ├── ReadTranscript_Tests    <- NUnit tests of ReadTranscript
+    ├── Server             <- Web Server
+    |    ├── Data                <- DbContext & Migrations
+    |    ├── Features            <- (We organize our code by feature.)
+    |    │    ├── Account            <- Handle Register & Login
+    |    │    ├── Addtags            <- Feature for a volunteer to add tags to transcript
+    |    │    ├── Admin              <- Administer users and user claims
+    |    │    ├── Home               <- Out home page
+    |    │    ├── Manage             <- Users management of their accounts
+    |    │    ├── Meetings           <- Feature for a user to view a transcript
+    |    │    ├── Shared             <- partial page layouts and other shared 
+    |    │    ├── Transcripts        <- Transcript repository
+    |    ├── Properties              <- launch settings
+    |    ├── Services                <- our shared services
+    |    ├── StartupCustomizations   <- (Here we specify our use of Features.)
+    |    ├── wwwroot                 <- static content
 
 ```

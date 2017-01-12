@@ -61,9 +61,9 @@ or to run test continually on every change:
     |         └── testdata               <- test input
     ├── Client                     <- Frontend
     |    ├── BrowserApp             <- Typescript/Angular app
-    |    │        Note that folders other that 'src' are for angular-seed.
-    |    |        See Readme.md in this folder for their description.
     |    │    ├── src                <- source for our application
+    |    │    |  |  Note that folders other that 'src' are for angular-seed.
+    |    |    |  |  See Readme.md in this folder for their description.
     |    |    |  └── client
     |    |    |    ├── app
     |    |    |    |   ├── about     <- About page

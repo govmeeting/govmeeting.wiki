@@ -11,31 +11,39 @@ Most of the C#/Asp.Net code was developed in Visual Studio 2015. But it is possi
 
 Fork the repo and clone it locally.
 
-We can run the BrowserApp (Typescript/Angular) standalone. It then uses static test files instead retrieving the data via the Web API from the Asp.Net server app. This has the advantages of:
+## Run BrowserApp and WebApp in Visual Studio
 
-* Speeding up debugging
-* Allows using other IDE or text editors for development.
+    Open govmeeting.sln in Visual Studio.
+    Set Server/WebApp as the startup project and start Debug.
 
-### BrowserApp - Typescript/Angular
+In Task Runner Explorer, the "Open Project" event for BrowserApp is bound to the "build.dev.watch" task. Any change to a source file in BrowserApp will trigger a build of this project and immediately display the changes in the browser.
+This will require you to have installed "yarn" globally. Yarn is a replacement for npm. See: [Install Yarn](https://yarnpkg.com/en/docs/install)
 
-The following will install the node package dependencies, build the project, run a web server and bring up the app in a browser. It will watch for changes files within the "src" folder and rebuild on changes.
+## Run only BrowserApp
 
-Install the latest NodeJs and within a command shell, run:
- 
+This will use static files as input instead of calling the WebApp.
+
     cd src/Client/BrowserApp
     npm install
     npm start
 
-We can open the src/Client/BrowserApp folder in Visual Studio Code or another IDE.
+## Develop BrowserApp in VSCode
 
-### WebApp - C#/Asp.Net
+    Run the steps above for building and running BrowserApp
+    Open the src/Client/BrowserApp folder in Visual Studio Code.
 
-Open the govmeeting.sln file in Visual Studio.
-Set Server/WebApp as the startup project and start Debug.
+## Generate BrowserApp docs
 
-In Visual Studio Task Runner Explorer, we set a binding for building the BrowserApp project. We bound "build.dev.watch" to "Open Project". Any change to a source file will now trigger a build of this project. This required that we install "yarn" which is a npm replacement. See: [Install Yarn](https://yarnpkg.com/en/docs/install)
+    npm run compodoc
+    npm run serve.compodoc
 
-There may currently be a problem with loading the solution file directly after cloning the project. The last time I tried it, I needed to first restore some dependencies which VS didn't do on it's own.
+## Run BrowserApp tests
+
+    npm test  
+
+or to run test continually on every change:  
+ 
+    npm text.watch    
 
 # Folder Structure
 

@@ -1,54 +1,38 @@
 # Overview
 
-The Front-end is written in Typescript using Angular 2. We are using Minko Gechev's angular-seed project at [mgechev/angular-seed](https://github.com/mgechev/angular-seed) as a starting code base for the Angular 2 projects. This allows us to start off with many nice features for tooling, testing, debugging, best coding practices, i18n support and deployment, including Docker support.
+The Front-end is written in Typescript using Angular 2. We are using Minko Gechev's angular-seed project at [mgechev/angular-seed](https://github.com/mgechev/angular-seed) as a starting code base for the Angular 2 projects. This brings in many nice features for tooling, testing, debugging, documentation, best coding practices, i18n support and deployment (including with Docker).
 
-The Typescript/Angular2 projects are set up to be independent on any of the C# projects during development. Most of the Typescript/Angular code so far has been developed using Visual Studio Code. But it should be possible to develop the Typescript/Angular code using any IDE or even smart text editor of one's choice.
+The Typescript/Angular2 projects can be developed independent of the C# projects. Most of the Typescript/Angular code so far was developed using Visual Studio Code. But it should be possible to develop the Typescript/Angular code using any IDE or smart text editor of one's choice.
 
-Most of the C#/Asp.Net code was developed in Visual Studio 2015. But it is possible to develop this code on other platforms, like Mac OS and Linux. We are using .NET Core, which is both open-source and cross platform.
-[DotNet Core](https://github.com/dotnet/core)  [Asp.Net Core](https://github.com/aspnet/home)
+Most of the C#/Asp.Net code was developed in Visual Studio 2015. But it is possible to develop this code on other platforms, like Mac OS and Linux. We are using .NET Core, which is both open-source and cross platform. See: 
+[DotNet Core](https://github.com/dotnet/core)  and [Asp.Net Core](https://github.com/aspnet/home)
 
 # Quickstart
 
 Fork the repo and clone it locally.
 
-## Run BrowserApp and WebApp in Visual Studio
+## Develop all projects in Visual Studio
 
-    Open govmeeting.sln in Visual Studio.
-    Set Server/WebApp as the startup project and start Debug.
+Install [Node.js](https://nodejs.org)  
+Install [Yarn](https://yarnpkg.com/en/docs/install) (needed for BrowserApp build)  
+Open govmeeting.sln solution file  
+Set Server/WebApp as the startup project.  
 
-In Task Runner Explorer, the "Open Project" event for BrowserApp is bound to the "build.dev.watch" task. Any change to a source file in BrowserApp will trigger a build of this project and immediately display the changes in the browser.
-This will require you to have installed "yarn" globally. Yarn is a replacement for npm. See: [Install Yarn](https://yarnpkg.com/en/docs/install)
+## Develop Front-end only
 
-## Run only BrowserApp
+When run standalone without the Asp.Net server, it will use static test files as input.
 
-This will use static files as input instead of calling the WebApp.
+Install [Node.js](https://nodejs.org)
 
     cd src/Client/BrowserApp
     npm install
     npm start
 
-## Develop BrowserApp in VSCode
-
-    Run the steps above for building and running BrowserApp
-    Open the src/Client/BrowserApp folder in Visual Studio Code.
-
-## Generate BrowserApp docs
-
-    npm run compodoc
-    npm run serve.compodoc
-
-## Run BrowserApp tests
-
-    npm test  
-
-or to run test continually on every change:  
- 
-    npm text.watch    
+Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE or file editor.    
 
 # Folder Structure
 
 ```
-.
 ├── Data                       <- files for testing
 ├── ExternalLibraries          <- external libraries (except Nuget) 
 ├── images                     <- image files
@@ -95,10 +79,9 @@ or to run test continually on every change:
     |    │    ├── Manage             <- Users management of their accounts
     |    │    ├── Meetings           <- Feature for a user to view a transcript
     |    │    ├── Shared             <- partial page layouts and other shared 
-    |    │    ├── Transcripts        <- Transcript repository
+    |    │    └── Transcripts        <- Transcript repository
     |    ├── Properties              <- launch settings
     |    ├── Services                <- our shared services
     |    ├── StartupCustomizations   <- (Here we specify our use of Features.)
-    |    ├── wwwroot                 <- static content
-
+    |    └── wwwroot                 <- static content
 ```

@@ -51,10 +51,11 @@ Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE o
     |    |    |  └── client
     |    |    |    ├── app
     |    |    |    |   ├── about     <- About page
-    |    |    |    |   ├── addtags   <- Feature for a volunteer to add tags to transcript
+    |    |    |    |   ├── addtags   <- Feature for adding tags to transcript
+    |    |    |    |   ├── fixasr    <- Feature for fixing auto speech recognition text
     |    |    |    |   ├── home      <- (This is the sample home page from angular-seed.)
     |    |    |    |   ├── homepage  <- Our homepage
-    |    |    |    |   ├── meeting   <- Feature for a user to view a transcript
+    |    |    |    |   ├── meeting   <- Feature for viewing  a transcript
     |    |    |    |   ├── shared    <- shared services, directives and components
     |    |    |    ├── assets        <- data files, images
     |    |    |    └── css           <- css files
@@ -73,13 +74,13 @@ Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE o
     |    ├── Data                <- DbContext & Migrations
     |    ├── Features            <- (We organize our code by feature.)
     |    │    ├── Account            <- Handle Register & Login
-    |    │    ├── Addtags            <- Feature for a volunteer to add tags to transcript
+    |    │    ├── Addtags            <- Server API for adding tags to transcript
+    |    │    ├── Fixasr             <- Server API for fixing auto speech recognition text
     |    │    ├── Admin              <- Administer users and user claims
-    |    │    ├── Home               <- Out home page
+    |    │    ├── Home               <- Home page
     |    │    ├── Manage             <- Users management of their accounts
-    |    │    ├── Meetings           <- Feature for a user to view a transcript
-    |    │    ├── Shared             <- partial page layouts and other shared 
-    |    │    └── Transcripts        <- Transcript repository
+    |    │    ├── Meetings           <- Server API for viewing meeting transcript
+    |    │    └── Shared             <- partial page layouts and other shared 
     |    ├── Properties              <- launch settings
     |    ├── Services                <- our shared services
     |    ├── StartupCustomizations   <- (Here we specify our use of Features.)

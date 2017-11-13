@@ -1,3 +1,10 @@
+# This documentation is outdated at the moment. 
+
+A change was made to use angular-cli instead of angular-seed and it is currently being migrated to use aspnet/JavaScriptServices.
+
+
+
+
 # Overview
 
 The Front-end is written in Typescript using Angular 2. We are using Minko Gechev's angular-seed project at [mgechev/angular-seed](https://github.com/mgechev/angular-seed) as a starting code base for the Angular 2 projects. This brings in many nice features for tooling, testing, debugging, documentation, best coding practices, i18n support and deployment (including with Docker).

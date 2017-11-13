@@ -1,4 +1,4 @@
-# This documentation is outdated at the moment. 
+# This System Design documentation is currently outdated. 
 
 A change was made to use angular-cli instead of angular-seed and it is currently being migrated to use aspnet/JavaScriptServices.
 

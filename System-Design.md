@@ -1,13 +1,6 @@
-# This System Design documentation is currently outdated. 
-
-A change was made to use angular-cli instead of angular-seed and it is currently being migrated to use aspnet/JavaScriptServices.
-
-
-
-
 # Overview
 
-The Front-end is written in Typescript using Angular 2. We are using Minko Gechev's angular-seed project at [mgechev/angular-seed](https://github.com/mgechev/angular-seed) as a starting code base for the Angular 2 projects. This brings in many nice features for tooling, testing, debugging, documentation, best coding practices, i18n support and deployment (including with Docker).
+The Front-end is written in Typescript using Angular (2+). 
 
 The Typescript/Angular2 projects can be developed independent of the C# projects. Most of the Typescript/Angular code so far was developed using Visual Studio Code. But it should be possible to develop the Typescript/Angular code using any IDE or smart text editor of one's choice.
 
@@ -45,8 +38,10 @@ Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE o
 ├── images                     <- image files
 ├── packages                   <- Nuget packages
 └── src                        <- source code of the application
-    └── Backend                    <- Backend processing of transcripts
-    |   └── PreProcessTranscripts
+    └── Backend                    <- Stand-alone server processes
+    |   ├── AutoTranscription         <- Auto transcribe a recording of a meeting
+    |	|	  ├── SplitVideo			 <- Split a video into 3 minutes segments
+    |   └── PreProcessTranscripts     <- Convert existing transcripts to a format usable by Govmeeting.
     |         ├── ProcessAllTranscripts  <- Process all transcripts
     |         ├── ProcessTranscript      <- Process a transcript PDF file
     |         └── testdata               <- test input

@@ -1,24 +1,63 @@
 # Overview
 
-## Transcripts
+The primary functions of the software are to:
 
-In rare cases, there may already be transcripts produced of local public meetings. Or maybe a local cable TV channel records the meetings and has these available online. But most often, neither of will be the case.  
+* Register volunteers to use this service in their community
+* Obtain transcripts of the municipality's government meetings.
+* Extract and/or add metadata to the transcripts: section names, speakers, discussion topics, etc.
+* Populate a database with the transcript text and metadata.
+* Allow users to easily access transcripts.
+* Allow users to easily search the database by subject, speaker, etc.
+* Allow users to sign up for text or email alerts when specified subjects are discussed at future meetings.
 
-Why not use meeting minutes if available?  Minutes are missing a lot of detail. They are a summary of what occurred. The minutes may just say "Mr. Smith voiced an objection to the resolution." But what he actually said is not included.
+The site "govmeeting.org" will provide a instance of the software that any municipality can use freely to host and process their transcripts. Local volunteers can register their own municipality to have their transcripts processed and hosted here.
 
-## Manual tasks
+But also any person or municipality can  elect to run this open-source software on their own hosts.
 
-Most of the workflow is automatic data processing. But there are some manual steps involved. We will design and implement software to make these as easy and fast as possible. It is envisioned that a small number of community volunteers will share in this effort.
+Currently "govmeeting.org" is run on a low-cost shared host. Hopefully, as many municipalities elect to use this site, it will need to be run on a cloud service like AWS or Azure, in order to dynamically increase capacity.
 
-There are always some people in each community who try their best to follow their local government. Right now this  means each person spending a few hours each month, either attending  meetings or watching them on a local TV channel.
+## Registering volunteers
 
-It would require a lot less time if they shared their efforts. A different volunteer each month could do the tasks described below. It may actually be less time than sitting through a single meeting. And they would be helping keep everyone in their community informed about issues that are important to them.
+The goal of the software is to make the process of obtaining and processing transcriptions as automated as possible. But there will still be some manual steps, which require local volunteers:
+* Telling the software where to find online transcripts and meeting recordings
+* Correcting errors in speech recognition software
+* Adding metadata to raw transcripts
+* Manually recording a meeting when this is needed
 
-The software can also use crowd-sourcing techniques, so that a larger number of volunteers can each contribute just a few minutes of their time.
 
-# Workflow
+## Obtaining Transcripts
 
-## Record meeting
+There are a number of ways this may be done:
+
+### Online transcripts
+
+Some larger municipalities and cities already produce online written trancripts. An automated process will upload them to the Govmeeting server.
+
+### Printed Transcripts
+
+If a municipality provides only printed transcripts, local volunteers will need to obtain, scan and upload them to the Govmeeting server
+
+### Online Recordings
+
+Many municipalities already record their meetings and have them available online. In this case, an automated process will:
+* Upload them to the Govmeeting server.
+* Auto-transribe the transcripts using Google's speech to text API.
+* Provide software, by which community volunteers can make the needed corrections to the auto-transcribed text.
+
+### No transcripts nor recordings
+
+Many municipalities do not provide either transcripts nor recordings. A community volunteers would then need to record the meeting themselves. This could be done using any recording device including a smartphone.
+* A smartphone recording app will be available for download. This will have features to facilitate recording and uploading the recording to the server.
+* There will also be a web page to facitate uploading recordings that were made on other devices.
+
+
+
+
+
+
+# Functional Components
+
+## Phone app to record meetings
 
 We will provide a phone app that a volunteer can use to record a public meeting and upload the recording to the website. This step can be skipped if there is either a recording or transcript already being produced.
 

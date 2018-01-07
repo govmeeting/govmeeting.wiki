@@ -11,14 +11,14 @@ Most of the C#/Asp.Net code was developed in Visual Studio 2015. But it is possi
 
 Fork the repo and clone it locally.
 
-## Develop all projects in Visual Studio
+Develop all projects in Visual Studio
+* Install [Node.js](https://nodejs.org)
+* Open govmeeting.sln solution file.
+* Set Server/WebApp as the startup project.
 
-Install [Node.js](https://nodejs.org)
-Install [Yarn](https://yarnpkg.com/en/docs/install) (needed for BrowserApp build)  
-Open govmeeting.sln solution file
-Set Server/WebApp as the startup project.
+Develop in Visual Studio Code or any other IDE or file editor.
+* Open the root folder
 
-Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE or file editor.
 
 # Folder Structure
 

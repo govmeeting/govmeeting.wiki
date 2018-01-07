@@ -4,7 +4,7 @@ The Front-end is written in Typescript using Angular (2+).
 
 The Typescript/Angular2 projects can be developed independent of the C# projects. Most of the Typescript/Angular code so far was developed using Visual Studio Code. But it should be possible to develop the Typescript/Angular code using any IDE or smart text editor of one's choice.
 
-Most of the C#/Asp.Net code was developed in Visual Studio 2015. But it is possible to develop this code on other platforms, like Mac OS and Linux. We are using .NET Core, which is both open-source and cross platform. See: 
+Most of the C#/Asp.Net code was developed in Visual Studio 2015. But it is possible to develop this code on other platforms, like Mac OS and Linux. We are using .NET Core, which is both open-source and cross platform. See:
 [DotNet Core](https://github.com/dotnet/core)  and [Asp.Net Core](https://github.com/aspnet/home)
 
 # Quickstart
@@ -13,28 +13,18 @@ Fork the repo and clone it locally.
 
 ## Develop all projects in Visual Studio
 
-Install [Node.js](https://nodejs.org)  
-Install [Yarn](https://yarnpkg.com/en/docs/install) (needed for BrowserApp build)  
-Open govmeeting.sln solution file  
-Set Server/WebApp as the startup project.  
-
-## Develop Front-end only
-
-When run standalone without the Asp.Net server, it will use static test files as input.
-
 Install [Node.js](https://nodejs.org)
+Install [Yarn](https://yarnpkg.com/en/docs/install) (needed for BrowserApp build)  
+Open govmeeting.sln solution file
+Set Server/WebApp as the startup project.
 
-    cd src/Client/BrowserApp
-    npm install
-    npm start
-
-Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE or file editor.    
+Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE or file editor.
 
 # Folder Structure
 
 ```
 ├── Data                       <- files for testing
-├── ExternalLibraries          <- external libraries (except Nuget) 
+├── ExternalLibraries          <- external libraries (except Nuget)
 ├── images                     <- image files
 ├── packages                   <- Nuget packages
 └── src                        <- source code of the application
@@ -45,24 +35,6 @@ Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE o
     |         ├── ProcessAllTranscripts  <- Process all transcripts
     |         ├── ProcessTranscript      <- Process a transcript PDF file
     |         └── testdata               <- test input
-    ├── Client                     <- Frontend
-    |    ├── BrowserApp             <- Typescript/Angular app
-    |    │    ├── src                <- source for our application
-    |    │    |  |  Note that folders other that 'src' are for angular-seed.
-    |    |    |  |  See Readme.md in this folder for their description.
-    |    |    |  └── client
-    |    |    |    ├── app
-    |    |    |    |   ├── about     <- About page
-    |    |    |    |   ├── addtags   <- Feature for adding tags to transcript
-    |    |    |    |   ├── fixasr    <- Feature for fixing auto speech recognition text
-    |    |    |    |   ├── home      <- (This is the sample home page from angular-seed.)
-    |    |    |    |   ├── homepage  <- Our homepage
-    |    |    |    |   ├── meeting   <- Feature for viewing  a transcript
-    |    |    |    |   ├── shared    <- shared services, directives and components
-    |    |    |    ├── assets        <- data files, images
-    |    |    |    └── css           <- css files
-    |    |    └── e2e                <- end-to-end tests
-    |    ├── BrowserAppTest          <- Jasmine tests (to be replaced with angular-seed test framework.)
     ├── Database             <- Database access
     |    ├── DbAccess                <- Class library project for database access
     |    ├── DbAccessTests           <- NUnint tests of DbAccess
@@ -73,8 +45,23 @@ Open the "src/Client/BrowserApp" folder in Visual Studio Code or any other IDE o
     |    ├── ReadTranscript          <- Parse a transcript text file
     |    ├── ReadTranscript_Tests    <- NUnit tests of ReadTranscript
     ├── Server             <- Web Server
+    |	 ├── ClientApp          <- Angular Frontend App
+    |    |    ├── app			  <- source
+    |    |    |   ├── about     	<- About page
+    |    |    |   ├── addtags   	<- Feature for adding tags to transcript
+    |    |    |   ├── app-routing   <- routing module
+    |    |    |   ├── fixasr    	<- Feature for fixing auto speech recognition text
+    |    |    |   ├── home      	<- Homepage
+    |    |    |   ├── meeting   	<- Feature for viewing  a transcript
+    |    |    |   ├── navmenu   	<- Navigation menu
+    |    |    |   ├── shared    	<- shared services, directives and components
+    |    |    |   ├── test		   	<- test out new work (not code testing)
+    |    |    |	  └── video         <- show a video
+    |    |    ├── dist          <- compiled, minified distribution files
+    |    |    └── test          <- code tests
+    |    |    └── e2e                <- end-to-end tests
     |    ├── Data                <- DbContext & Migrations
-    |    ├── Features            <- (We organize our code by feature.)
+    |    ├── Features            <- (We organize asp.net code by feature.)
     |    │    ├── Account            <- Handle Register & Login
     |    │    ├── Addtags            <- Server API for adding tags to transcript
     |    │    ├── Fixasr             <- Server API for fixing auto speech recognition text

@@ -16,6 +16,10 @@ But also any person or municipality can  elect to run this open-source software 
 
 Currently "govmeeting.org" is run on a low-cost shared host. Hopefully, as many municipalities elect to use this site, it will need to be run on a cloud service like AWS or Azure, in order to dynamically increase capacity.
 
+## Flowchart
+
+[[https://github.com/govmeeting/govmeeting/blob/master/images/Flowchart.png|alt=flowchart]]
+
 ## Registering volunteers
 
 The goal of the software is to make the process of obtaining and processing transcriptions as automated as possible. But there will still be some manual steps, which require local volunteers:

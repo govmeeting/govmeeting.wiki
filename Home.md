@@ -2,9 +2,9 @@
 
 This is continuation of the Quickstart procedures on the  the project Readme file: https://github.com/govmeeting/govmeeting
 
-## Creating a Google Cloud Platform project
+## Create GCP Project
 
-In order to perform auto voice recognition on a recording, you will need to sign up for a GCP account. As of today (February 2018) Google was still providing developers with free account which includes a $300 credit. For this project, you will just be using the Speech API and not  per-cost servies like App Engine or Compute engines. Therefore, you will most likely not even accrue any charges.
+n order to perform auto voice recognition on a recording, you will need to sign up for a Google Cloud Platform (GCP) account. As of today (February 2018) Google was still providing developers with free account which includes a $300 credit. For this project, you will just be using the Speech API and not  per-cost servies like App Engine or Compute engines. Therefore, you will most likely not even accrue any charges.
 
   * Open an account with Google Cloud Platform. https://cloud.google.com/free/
 
@@ -35,7 +35,7 @@ If there is something essential missing, please create an issue in the main proj
 Github does not yet support Pull Requests on a Wiki repository.
 
 
-#### Test the Google Cloud setup
+#### Test GCP setup
 
   * Set the startup project in Visual Studio to `Backend/ProcessingINPROGRESS`. Press F5.
 
@@ -46,12 +46,12 @@ Github does not yet support Pull Requests on a Wiki repository.
   The MP4 file will be moved to "COMPLETED" when done. You will see the results in
   sufolders, which were created in the "Datafiles" directory.
 
-## Keys for reCaptcha and external Google Authentication
+## Google API Keys
 
 You do NOT need to obtain these keys for most Govmeeting development. But the software will use these if they are present during the user registration.
 
-* ReCaptcha keys can be obtained at the [Google reCaptcha]( https://developers.google.com/recaptcha/).
-* Visit the  [Google API Console](https://console.developers.google.com/) to obtain OAuth 2.0 credentials such as a client ID and client secret.
+* ReCaptcha keys are needed to use ReCaptcha during user registration. They can be obtained at the [Google reCaptcha]( https://developers.google.com/recaptcha/).
+* OAuth 2.0 credentials are used to do external user login without the need for the user to created a personal account on our site. Visit the  [Google API Console](https://console.developers.google.com/) to obtain credentials such as a client ID and client secret.
 
 
 Create a file named "appsettings.Development.json" in the same "_SECRETS" folder as mentioned above under "Creating a GCP project". It should contain the keys that you just obtained:

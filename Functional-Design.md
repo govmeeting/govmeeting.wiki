@@ -13,7 +13,7 @@ The goal of this project to provide easily accessable transcripts for each of th
 
 Below is a compont flow of the system, followed by details on each component.
 
-## Flowchart
+# Flowchart
 
 Some of the blocks below are in green. These means that they include a manual step. Govmeeting involves a combination of automated processing and volunteer effort.
 
@@ -84,24 +84,23 @@ We will provide an application that enables volunteers to add missing informatio
 
 Software will automatically process the completed transcripts and populate a database with the extracted information.
 
-## Use information
+## Access to the information
 
-There will be a general public system where people access this information. For example:
-* They can see what each government official  said on a specific topic.
-* They can sign up for alerts, via email or text messages, when specific topics are discussed.
-* The information will be searchable in many ways — by meeting type, date, speakers, topics, etc.
+There will be a public system where anyone can access this information. For example:
+* Search all past meetings for issues discussed.
+* See all that was said in the past on any specific issue.
+* See what any specific official said on any specific issue in all past meetings. This is especially helpful at election time.
+* Learn how other communities are dealing with similar issues.
+
+## User Alerts
+
+People sign up for alerts, via email or text messages. For example an alert can be sent when:
+* A specific topic is discussed at a future meeting.
+* A specific official says something on a specific issue.
+* Anything is discussed on a specific subject (public safety, zoning, etc)
 
 
-==================
-
- 
-* * Register volunteers to use this service in their community
-* Obtain transcripts of the municipality's government meetings.
-* Extract and/or add metadata to the transcripts: section names, speakers, discussion topics, etc.
-* Populate a database with the transcript text and metadata.
-* Allow users to easily access transcripts.
-* Allow users to easily search the database by subject, speaker, etc.
-* Allow users to sign up for text or email alerts when specified subjects are discussed at future meetings.
+# Govmeeting.org
 
 The site "govmeeting.org" will provide a instance of the software that any municipality can use freely to host and process their transcripts. Local volunteers can register their own municipality to have their transcripts processed and hosted here.
 
@@ -109,13 +108,3 @@ But also any person or municipality can  elect to run this open-source software 
 
 Currently "govmeeting.org" is run on a low-cost shared host. Hopefully, as many municipalities elect to use this site, it will need to be run on a cloud service like AWS or Azure, in order to dynamically increase capacity.
 
-
-## Phone app to record meetings
-
-We will provide a phone app that a volunteer can use to record a public meeting and upload the recording to the website. This step can be skipped if there is either a recording or transcript already being produced.
-
-A volunteer will log into the app to start a recording. The volunteer will need to have already been registered with the site for some specific community.
-
-The app will provide just the basic recording functions: RECORD, PAUSE, RESUME. Editing functions should probably not be included, since we want a true and complete recording of the meeting.
-
-When the person chooses to upload, both the recording and the information about the government body will be sent.

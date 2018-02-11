@@ -7,7 +7,7 @@
   - [Govmeeting.org](functional-design#govmeeting-org)
 - [System Design](system-design)
   - [Frameworks](system-design#frameworks)
-  - [Angular and Asp.Net](system-design#angular-and-asp.net)
+  - [Angular and Asp.Net](system-design#angular-and-aspnet)
   - [Angular App Startup](system-design#angular-app-startup)
   - [Application Environment](system-design#application-environment)
   - [User Secrets](system-design#user-secrets)

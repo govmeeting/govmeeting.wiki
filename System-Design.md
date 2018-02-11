@@ -1,6 +1,5 @@
-# Overview
 
-## Frameworks
+# Frameworks
 
 The Front-end is written in Typescript using Angular (2+).
 The web server and backend are in C# using [DotNet Core](https://github.com/dotnet/core)  and [Asp.Net Core](https://github.com/aspnet/home)
@@ -9,7 +8,7 @@ The current framework of the Angular app uses the Microsoft [Angular SPAtemplate
 
 The Typescript/Angular2 projects can be developed independent of the ASP.NET server. The Angular ClientApp in located at Server/WebApp/ClientApp. The calls to the ASP.NET web api can be replaced with stubs. See the notes in the [providers] section of ClientApp/src/app.module.shared.ts.
 
-## Angular and Asp.Net
+# Angular and Asp.Net
 
 The Angular app gets loaded by Asp.Net as follows:
 
@@ -25,7 +24,7 @@ The Home page, Features\Home\index.cshtml, renders the Angular app and includes 
 	<script src="~/dist/vendor.js" asp-append-version="true"></script>
 	<script src="~/dist/main-client.js" asp-append-version="true"></script>
 
-## Angular app startup
+# Angular app startup
 
 The Angular app is started in the normal way. The file paths below are all relative to the WebApp folder.
 
@@ -54,13 +53,13 @@ ClientApp\app\app.component.html displays the navbar and router outlet elements.
     <router-outlet></router-outlet>
 
 
-## Application Environment
+# Application Environment
 
 ASP.NET Core references a particular environment variable, ASPNETCORE_ENVIRONMENT to describe the environment the application is currently running in. This variable can be set to any value you like, but three values are used by convention: Development, Staging, and Production.
 
 This value is set in the project properties under the Debug tab. It is used often in the Views\Shared cshtml files.
 
-## User Secrets
+# User Secrets
 
 When you clone the govmeeting repository from Github, you get everything except the "_SECRETS" folder. This folder resides outside the repository. It contains the following "secret" information:
 

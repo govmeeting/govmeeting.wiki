@@ -8,7 +8,7 @@ This is used in the Server/WebApp project. It was created automatically by Micro
 2. Database for data extracted from processed transcripts.
 This is used in the Database/LoadTranscriptIntoDb project. This was created by the "Code First" feature of Entity Framework. The C# classes in the "Database/Model" project library were first written. Then EF automatically generated the database schema and tables.
 
-Since the projects were first created in Visual Studio, they were created as SQL Server LocalDb databases. If you have SQL Server Data Tools installed, you can open and view the database contents by accssing them in this way:
+Since the projects were first created in Visual Studio, they were created as SQL Server LocalDb databases. If you have [SQL Server Data Tools](https://docs.microsoft.com/en-us/sql/ssdt/download-sql-server-data-tools-ssdt) installed, you can open and view the database contents by accssing them in this way:
 
 * Open SQL Server Object Explorer
 * Right-click on "SQL Server" and select "Add SQL Server".

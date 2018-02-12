@@ -1,10 +1,24 @@
 # Overview
 
-This database will store the transcripts of the meetings, plus other information related to the meetings, such as name of government entity, time, place and participants. It will also contain the speaker and topic tags that were added by the volunteers.
+Currently these are two separate database instances, but these will eventually be merged into one.
 
-To capture this information in a simple relational database, we could use the following tables and included fields.
+1. Database for registered users.
+This is used in the Server/WebApp project. It was created automatically by Microsoft Identity Service when "Authentication = Individual User Accounts" was checked when the project was first built.
 
-# Tables
+2. Database for data extracted from processed transcripts.
+This is used in the Database/LoadTranscriptIntoDb project. This was created by the "Code First" feature of Entity Framework. The C# classes in the "Database/Model" project library were first written. Then EF automatically generated the database schema and tables.
+
+Since the projects were first created in Visual Studio, they were created as SQL Server LocalDb databases. If you have SQL Server Data Tools installed, you can open and view the database contents by accssing them in this way:
+
+* Open SQL Server Object Explorer
+* Right-click on "SQL Server" and select "Add SQL Server".
+* Enter "(localdb)\MSSQLLocalDB" as the server name.
+* Click "Select". A new server will appear under "SQL Server".
+
+You can now view and/or modify both databases. The registered user database is named "govmeeting". The transcript database is named "Govmeeting.Backend.DbAccess.MeetingContext". This was a name automatically generated from the project name at the time the DB was created.
+
+
+# Transcript Database Schema
 
 ## "Government Entity" table
 

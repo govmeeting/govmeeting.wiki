@@ -87,11 +87,11 @@ If you want your local machine to have access to the Google services, you need t
 ├── images                     <- image files
 ├── packages                   <- Nuget packages
 └── src                        <- source code of the application
-    ├── Configuration                <- Batch backend server processes
+    ├── Configuration_Lib            <- Shared configuration
     ├── DatabaseAccess_Lib           <- Class library project for database access
     ├── DatabaseModel_Lib            <- Code-first C# model classes for E.F.
     ├── DatabaseRepositories_Lib     <- Repositories level access to database
-    ├── FileDataModel_Lib            <- Formats on the JSON work files
+    ├── FileDataModel_Lib            <- Formats of the JSON work files
     ├── FileDataRepositories_Lib     <- Repositories level access to files
     ├── Ftp_App                      <- Ftp utility for DevOps
     ├── KeepWebsiteAlive_App         <- Simple utility to ping govmeeting.org
@@ -100,17 +100,17 @@ If you want your local machine to have access to the Google services, you need t
     ├── ProcessTranscript_Lib        <- process transcripts: Standardize and save as JSON
     ├── Web_App                      <- Web Server
     |	 ├── ClientApp               <- Angular Frontend App
-    |    |    ├── app			      <- source
+    |    |    ├── app                 <- source
     |    |    |   ├── about     	   <- About page
     |    |    |   ├── addtags   	   <- Feature for adding tags to transcript
     |    |    |   ├── app-routing      <- routing module
     |    |    |   ├── fixasr    	   <- Feature for fixing auto speech recognition text
     |    |    |   ├── home      	   <- Homepage
-    |    |    |   ├── meeting   	   <- Feature for viewing  a transcript
+    |    |    |   ├── meeting   	   <- Feature for viewing  a meeting transcript
     |    |    |   ├── navmenu   	   <- Navigation menu
     |    |    |   ├── shared    	   <- shared services, directives and components
-    |    |    |   ├── test		   	   <- test module that comes with Angular release
-    |    |    |   ├── temppages		   <- pages used only during development
+    |    |    |   ├── test             <- test module that comes with Angular release
+    |    |    |   ├── temppages        <- pages used only during development
     |    |    |   ├── video            <- show a video
     |    |    |	  └── volunteer        <- volunteer collaboration page
     |    |    ├── dist                <- compiled, minified distribution files

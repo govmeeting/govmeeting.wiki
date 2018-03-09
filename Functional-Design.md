@@ -2,12 +2,12 @@
 
 There are a few local government bodies, which provide transcripts of meetings. But they are rare -- usually only in larger cities. Also the transcripts can be difficult to find or use. They may require first downloading a file. They almost never have a table of contents. They never have clickable links for navigation.
 
-Many smaller towns and cities record and/or broadcast their meetings. But not many people have time to watch these. Some few upload recordings to a site like Youtube. But watching an entire meeting to find something important to you is time consuming. The information is much more accessable, in the form of a easily searchable transcript.
+Many smaller towns and cities record and/or broadcast their meetings. But not many people have time to watch these. Some few upload recordings to a site like Youtube. But watching an entire meeting to find something important to you is time consuming. The information is much more accessible, in the form of a easily searchable transcript.
 
-Many communities provide neither transripts nor recordings. They may provide meting minutes. But minutes only contain a list of the topics discussed and decisions made. They do not contain the full debate that preceded the decisions. They do not contain the opposing views that were  expressed.
+Many communities provide neither transcripts nor recordings. They may provide meting minutes. But minutes only contain a list of the topics discussed and decisions made. They do not contain the full debate that preceded the decisions. They do not contain the opposing views that were  expressed.
 
-The goal of this project to provide easily accessable transcripts for each of the above three cases.
-* If there are existing transcripts, it will process these and make them more easily assessable.
+The goal of this project to provide easily accessible transcripts for each of the above three cases.
+* If there are existing transcripts, it will process these and make them more easily assessible.
 * If there are recordings, it will create transcripts using a combination of auto voice recognition and volunteer effort.
 * If there are neither, it will provide tools that volunteers can use to record meetings themselves.
 
@@ -17,13 +17,12 @@ Below is a compont flow of the system, followed by details on each component.
 
 Some of the blocks below are in green. These means that they include a manual step. Govmeeting involves a combination of automated processing and volunteer effort.
 
-Continuing improvement in the software can make the manual effort as minimal as possible.
+Continuing improvement in the software can make the manual steps as minimal as possible.
 
-But democracy also needs to be something people participate in. The software can help to bring people together in their community to achieve a common goal.
+But democracy also needs to be something people participate in. The manual steps can help to bring people together in their community to achieve a common goal.
 
 
-[[https://github.com/govmeeting/govmeeting/blob/master/images/Flowchart.png|alt=flowchart]]
-
+[[https://github.com/govmeeting/govmeeting/blob/master/images/FlowchartFunctional.png|alt=flowchart]]
 
 ## Register users and government entities
 

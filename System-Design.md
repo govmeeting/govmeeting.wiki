@@ -1,3 +1,26 @@
+# System Flowchart
+
+The diagrams below show the interaction between software components. The ClientApp is the Angular Single Page Application that runs in the browser. The other components run on the server.
+
+Each server component is a  separate Visual Studio project. Workflow_App and Web_App are console applications . The others are C# libraries.
+
+There are separate diagrams for the Web_app and ClientApp internals.
+
+[[https://github.com/govmeeting/govmeeting/blob/master/images/FlowchartSystem.png|alt=flowchart]]
+
+The components in the above diagram are:
+* ClientApp - Angular SPA
+* Web_App - Asp.Net  web server process
+* Workflow_App - Workflow control process
+* GetOnlineFiles - Retrieve online transcripts and recordings
+* ProcessRecording - Extract & transcribe audio. Create work segments.
+* ProcessTranscript - Transform raw transcripts 
+* LoadDatabase - Populate database with data from completed transcript
+* OnlineAccess - Routines to retrieve files from remote sites.
+* GoogleCloudAccess - Routines to access Google Cloud services
+* FileDataRepositories - Store & Get JSON work file data
+* DatabaseRepositories - Store & Get Model data from database
+* DatabaseAccess - Access database using Entity Framework
 
 # Frameworks
 
@@ -87,50 +110,51 @@ If you want your local machine to have access to the Google services, you need t
 ├── images                     <- image files
 ├── packages                   <- Nuget packages
 └── src                        <- source code of the application
-    ├── Configuration_Lib            <- Shared configuration
-    ├── DatabaseAccess_Lib           <- Class library project for database access
-    ├── DatabaseModel_Lib            <- Code-first C# model classes for E.F.
-    ├── DatabaseRepositories_Lib     <- Repositories level access to database
-    ├── FileDataModel_Lib            <- Formats of the JSON work files
-    ├── FileDataRepositories_Lib     <- Repositories level access to files
-    ├── Ftp_App                      <- Ftp utility for DevOps
-    ├── KeepWebsiteAlive_App         <- Simple utility to ping govmeeting.org
-    ├── LoadDatabase_Lib             <- load a completed transcript file into database
-    ├── ProcessRecording_Lib         <- process recording: extract audio, transcribe, etc
-    ├── ProcessTranscript_Lib        <- process transcripts: Standardize and save as JSON
-    ├── Web_App                      <- Web Server
-    |	 ├── ClientApp               <- Angular Frontend App
-    |    |    ├── app                 <- source
-    |    |    |   ├── about     	   <- About page
-    |    |    |   ├── addtags   	   <- Feature for adding tags to transcript
-    |    |    |   ├── app-routing      <- routing module
-    |    |    |   ├── fixasr    	   <- Feature for fixing auto speech recognition text
-    |    |    |   ├── home      	   <- Homepage
-    |    |    |   ├── meeting   	   <- Feature for viewing  a meeting transcript
-    |    |    |   ├── navmenu   	   <- Navigation menu
-    |    |    |   ├── shared    	   <- shared services, directives and components
-    |    |    |   ├── test             <- test module that comes with Angular release
-    |    |    |   ├── temppages        <- pages used only during development
-    |    |    |   ├── video            <- show a video
-    |    |    |	  └── volunteer        <- volunteer collaboration page
-    |    |    ├── dist                <- compiled, minified distribution files
-    |    |    └── test                <- code tests
-    |    |    └── e2e                 <- end-to-end tests
-    |    ├── Data                   <- DbContext & Migrations
-    |    ├── Features               <- (We organize asp.net code by feature.)
-    |    │    ├── Account            <- Handle Register & Login
-    |    │    ├── Addtags            <- Server API for adding tags to transcript
-    |    │    ├── Fixasr             <- Server API for fixing auto speech recognition text
-    |    │    ├── Admin              <- Administer users and user claims
-    |    │    ├── Home               <- Home page
-    |    │    ├── Manage             <- Users management of their accounts
-    |    │    ├── Meetings           <- Server API for viewing meeting transcript
-    |    │    ├── Shared             <- partial page layouts and other shared code
-    |    │    └── Video              <- controller for serving videos
-    |    ├── node_modules            <- ClientApp node modules
-    |    ├── Properties              <- launch settings
-    |    ├── Services                <- our shared services
-    |    ├── StartupCustomizations   <- (Here we specify our use of Features.)
-    |    └── wwwroot                 <- static content
-    └── WorkFlow_App           <- workflow control of entire application
+|    ├── Configuration_Lib            <- Shared configuration
+|    ├── DatabaseAccess_Lib           <- Class library project for database access
+|    ├── DatabaseModel_Lib            <- Code-first C# model classes for E.F.
+|    ├── DatabaseRepositories_Lib     <- Repositories level access to database
+|    ├── FileDataModel_Lib            <- Formats of the JSON work files
+|    ├── FileDataRepositories_Lib     <- Repositories level access to files
+|    ├── LoadDatabase_Lib             <- load a completed transcript file into database
+|    ├── ProcessRecording_Lib         <- process recording: extract audio, transcribe, etc
+|    ├── ProcessTranscript_Lib        <- process transcripts: Standardize and save as JSON
+|    ├── Web_App                      <- Web Server
+|    |	  ├── ClientApp               <- Angular Frontend App
+|    |    |    ├── app                 <- source
+|    |    |    |   ├── about     	   <- About page
+|    |    |    |   ├── addtags   	   <- Feature for adding tags to transcript
+|    |    |    |   ├── app-routing      <- routing module
+|    |    |    |   ├── fixasr    	   <- Feature for fixing auto speech recognition text
+|    |    |    |   ├── home      	   <- Homepage
+|    |    |    |   ├── meeting   	   <- Feature for viewing  a meeting transcript
+|    |    |    |   ├── navmenu   	   <- Navigation menu
+|    |    |    |   ├── shared    	   <- shared services, directives and components
+|    |    |    |   ├── test             <- test module that comes with Angular release
+|    |    |    |   ├── temppages        <- pages used only during development
+|    |    |    |   ├── video            <- show a video
+|    |    |    |	  └── volunteer        <- volunteer collaboration page
+|    |    |    ├── dist                <- compiled, minified distribution files
+|    |    |    └── test                <- code tests
+|    |    |    └── e2e                 <- end-to-end tests
+|    |    ├── Data                   <- DbContext & Migrations
+|    |    ├── Features               <- (We organize asp.net code by feature.)
+|    |    │    ├── Account            <- Handle Register & Login
+|    |    │    ├── Addtags            <- Server API for adding tags to transcript
+|    |    │    ├── Fixasr             <- Server API for fixing auto speech recognition text
+|    |    │    ├── Admin              <- Administer users and user claims
+|    |    │    ├── Home               <- Home page
+|    |    │    ├── Manage             <- Users management of their accounts
+|    |    │    ├── Meetings           <- Server API for viewing meeting transcript
+|    |    │    ├── Shared             <- partial page layouts and other shared code
+|    |    │    └── Video              <- controller for serving videos
+|    |    ├── node_modules            <- ClientApp node modules
+|    |    ├── Properties              <- launch settings
+|    |    ├── Services                <- our shared services
+|    |    ├── StartupCustomizations   <- (Here we specify our use of Features.)
+|    |    └── wwwroot                 <- static content
+|    └── WorkFlow_App           <- workflow control of entire application
+└── utilities
+     ├── Deploy_App                <- Devops tool for deploying
+     └── KeepWebsiteAlive_App      <- Simple utility to ping govmeeting.org
 ```

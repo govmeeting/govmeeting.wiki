@@ -1,4 +1,4 @@
-# System Flowchart
+# System Flowcharts
 
 The diagrams below show the interaction between software components. The ClientApp is the Angular Single Page Application that runs in the browser. The other components run on the server.
 
@@ -6,28 +6,64 @@ Each server component is a  separate Visual Studio project. Workflow_App and Web
 
 There are separate diagrams for the Web_app and ClientApp internals.
 
-[[https://github.com/govmeeting/govmeeting/blob/master/images/FlowchartSystem.png|alt=flowchart]]
+[[https://github.com/govmeeting/govmeeting/blob/master/images/FlowchartSystem.png|alt=System flowchart]]
 
 The components in the above diagram are:
-* ClientApp - Angular SPA
-* Web_App - Asp.Net  web server process
-* Workflow_App - Workflow control process
-* GetOnlineFiles - Retrieve online transcripts and recordings
-* ProcessRecording - Extract & transcribe audio. Create work segments.
-* ProcessTranscript - Transform raw transcripts 
-* LoadDatabase - Populate database with data from completed transcript
-* OnlineAccess - Routines to retrieve files from remote sites.
-* GoogleCloudAccess - Routines to access Google Cloud services
+
+```
+* ClientApp            - Angular SPA
+* Web_App              - Asp.Net  web server process
+* Workflow_App         - Workflow control process
+* GetOnlineFiles       - Retrieve online transcripts and recordings
+* ProcessRecording     - Extract & transcribe audio. Create work segments.
+* ProcessTranscript    - Transform raw transcripts 
+* LoadDatabase         - Populate database with data from completed transcript
+* OnlineAccess         - Routines to retrieve files from remote sites.
+* GoogleCloudAccess    - Routines to access Google Cloud services
 * FileDataRepositories - Store & Get JSON work file data
 * DatabaseRepositories - Store & Get Model data from database
-* DatabaseAccess - Access database using Entity Framework
+* DatabaseAccess       - Access database using Entity Framework
+```
+
+### ClientApp Flowchart
+
+[[https://github.com/govmeeting/govmeeting/blob/master/images/FlowchartClientApp.png|alt=ClientApp flowchart]]
+```
+* appmodule               - tell Angular how to construct and bootstrap the app
+* app-routing & navmenu   - Angular component router and  navigation bar
+* home                    - default first page
+* volunteer               - first page for registered user
+* fixasr                  - page to fix Auto Speech Recognition text
+* video                   - component to play video file for fixasr
+* addtags                 - page to add tag metadata to transcript
+* register                - page to register a government body
+* viewmeeting             - public page to view a completed transcript
+* searchmeeting           - public page to search meeting databae
+* setalerts               - public page to set alerts on future meeting events
+* gmshared and models     - shared components and data models
+```
+
+### WebApp Flowchart
+
+[[https://github.com/govmeeting/govmeeting/blob/master/images/FlowchartWebApp.png|alt=WebApp flowchart]]
+
+```
+* Home Controller         - Home controller serves page with root Angular tag
+* Account Controller      - Process user registration and login
+* Manage Controller       - Users can manage their profiles
+* Admin Controller        - Administrator can manage users, policies and claims
+* Web API Controllers     - Each of these are small and merely get or put data to the
+                            database or filesystem.
+* Email Service           - Handle registration email confirmation
+* Message Service         - Handle registration confirmation via text message 
+```
 
 # Frameworks
 
 The Front-end is written in Typescript using Angular (2+).
 The web server and backend are in C# using [DotNet Core](https://github.com/dotnet/core)  and [Asp.Net Core](https://github.com/aspnet/home)
 
-The current framework of the Angular app uses the Microsoft [Angular SPAtemplate](https://docs.microsoft.com/en-us/aspnet/core/spa/angular?tabs=visual-studio). Prior to this we used [Mgechev/angular-seed](https://github.com/mgechev/angular-seed) and then later [Angular CLI](https://cli.angular.io/). You can see the steps here that were used to first [Migrate to CLI](https://stackoverflow.com/a/47229442/1978840) and later [Migrate to SPATemplate](https://stackoverflow.com/questions/46665314/migrating-an-existing-angular4-cli-to-net-core-2-angular-template-project/47256341#47256341).
+The current framework of the Angular app uses the Microsoft [Angular SPAtemplate](https://docs.microsoft.com/en-us/aspnet/core/spa/angular?tabs=visual-studio). Prior to this we used [Mgechev/angular-seed](https://github.com/mgechev/angular-seed) and then later [Angular CLI](https://cli.angular.io/). You can see the steps here that were used to first [Migrate to CLI](https://stackoverflow.com/a/47229442/1978840) and later [Migrate to SPATemplate](https://stackoverflow.com/questions/46665314/migrating-an-existing-angular4-cli-to-net-core-2-angular-template-project/47256341#47256341).d
 
 The Typescript/Angular2 projects can be developed independent of the ASP.NET server. The Angular ClientApp in located at Server/WebApp/ClientApp. The calls to the ASP.NET web api can be replaced with stubs. See the notes in the [providers] section of ClientApp/src/app.module.shared.ts.
 

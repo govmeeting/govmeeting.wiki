@@ -4,7 +4,7 @@ This is continuation of the Quickstart procedures on the [Govmeeting Project Rea
 
 ## Create GCP Project
 
-If you want call the Google Speech APIs locally from your own computer, you need to sign up for a Google Cloud Platform (GCP) account. As of today (February 2018) Google was still providing developers with free account which includes a $300 credit. For this project, you will just be using the Speech API and not  per-cost servies like App Engine or Compute engines. Therefore, you will most likely not even accrue any charges.
+If you want call the Google Speech APIs locally from your own computer, you need to sign up for a Google Cloud Platform (GCP) account. Google was providing developers with free account which includes a credit. For this project, you will just be using the Speech API and not per-cost services like App Engine or Compute engines. Therefore, you will most likely not even accrue any charges.
 
   * Open an account with [Google Cloud Platform](https://cloud.google.com/free/)
 

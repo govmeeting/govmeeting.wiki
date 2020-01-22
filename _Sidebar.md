@@ -12,7 +12,6 @@
   - [Angular App Startup](system-design#angular-app-startup)
   - [Application Environment](system-design#application-environment)
   - [User Secrets](system-design#user-secrets)
-  - [Folder Structure](system-design#folder-structure)
 - [Database Design](database-design)
   - [Overview](database-design#overview)
   - [Transcript Database Schema](database-design#transcript-database-schema)
